@@ -1,0 +1,53 @@
+campaign_win_bcrypt.c                           0%    0     0.0KB/s   --:-- ETAcampaign_win_bcrypt.c                         100% 5524   301.0KB/s   00:00    
+run_msvc_x64_p2.bat                             0%    0     0.0KB/s   --:-- ETArun_msvc_x64_p2.bat                           100% 1383   166.5KB/s   00:00    
+run_msvc_x86.bat                                0%    0     0.0KB/s   --:-- ETArun_msvc_x86.bat                              100% 1590   118.0KB/s   00:00    
+run_clangcl_x64.bat                             0%    0     0.0KB/s   --:-- ETArun_clangcl_x64.bat                           100% 2127    45.8KB/s   00:00    
+inspect_win_disasm.bat                          0%    0     0.0KB/s   --:-- ETAinspect_win_disasm.bat                        100% 1102   162.0KB/s   00:00    
+**********************************************************************
+** Visual Studio 2026 Developer Command Prompt v18.7.1
+** Copyright (c) 2026 Microsoft Corporation
+**********************************************************************
+[vcvarsall.bat] Environment initialized for: 'x64'
+=== 6. BCRYPTGENRANDOM (DIST x64 /O2) ===
+campaign_win_bcrypt.c
+minipq.c
+minipq\dist\minipq.c(621): warning C4310: t�r d�n�t�rme sabit de�eri kesiyor
+Kod �retiliyor...
+===============================================================================
+minipq v0.1 — Native Windows BCryptGenRandom Verification
+===============================================================================
+  [PASS] ML-KEM-512  BCryptGenRandom (50 rounds: keypair + encaps + decaps + implicit-reject)
+  [PASS] ML-KEM-768  BCryptGenRandom (50 rounds: keypair + encaps + decaps + implicit-reject)
+  [PASS] ML-KEM-1024 BCryptGenRandom (50 rounds: keypair + encaps + decaps + implicit-reject)
+  [PASS] ML-DSA-44   BCryptGenRandom (20 rounds: keypair + hedged-sign + verify + tamper-reject)
+  [PASS] ML-DSA-65   BCryptGenRandom (20 rounds: keypair + hedged-sign + verify + tamper-reject)
+  [PASS] ML-DSA-87   BCryptGenRandom (20 rounds: keypair + hedged-sign + verify + tamper-reject)
+-------------------------------------------------------------------------------
+WIN_BCRYPT_PASS  OPS=840  FAIL=0
+===============================================================================
+=== 7. STRESS + MUTATION FUZZ (DIST x64 /O2: 1000 KEM, 150 DSA, 50000 FUZZ) ===
+campaign_stress_fuzz.c
+minipq.c
+Kod �retiliyor...
+===============================================================================
+minipq v0.1 — Randomized Stress & Mutation Fuzzing Campaign
+===============================================================================
+  [PASS] ML-KEM-512   randomized stress: 1000 iters (6000 crypto ops)
+  [PASS] ML-KEM-768   randomized stress: 1000 iters (6000 crypto ops)
+  [PASS] ML-KEM-1024  randomized stress: 1000 iters (6000 crypto ops)
+  [PASS] ML-DSA-44    randomized stress: 150 iters (600 crypto ops)
+  [PASS] ML-DSA-65    randomized stress: 150 iters (600 crypto ops)
+  [PASS] ML-DSA-87    randomized stress: 150 iters (600 crypto ops)
+  [PASS] Fuzzing (encaps/decaps/verify malformed inputs): 50000 iters (0 crashes/UB)
+-------------------------------------------------------------------------------
+RAND_ITERS=3450  FUZZ_ITERS=50000  OPS=69800  ASSERTS=75800  FAIL=0  TIME=2.73s
+===============================================================================
+=== 8. MSVC ASAN (/fsanitize=address /O2) — 270 API + 3,463 KAT ===
+test_minipq.c
+minipq.c
+Kod �retiliyor...
+minipq v0.1 — API Contract & Round-Trip Suite
+Result: 270/270 checks passed (0 failed)
+campaign_kat.c
+'C:\Users\ugurt\AppData\Local\Temp\minipq-win-campaign\kat_x64_asan.exe' was blocked by your organization's Device Guard policy.
+Contact your support person for more info.

@@ -1,0 +1,125 @@
+run_clangcl_and_disasm.bat                      0%    0     0.0KB/s   --:-- ETArun_clangcl_and_disasm.bat                    100% 2542   271.9KB/s   00:00    
+**********************************************************************
+** Visual Studio 2026 Developer Command Prompt v18.7.1
+** Copyright (c) 2026 Microsoft Corporation
+**********************************************************************
+[vcvarsall.bat] Environment initialized for: 'x64'
+=== CLANG-CL x64 VERSION ===
+clang version 23.1.7 (https://github.com/llvm/llvm-project 6532c21545b74e8dbc62183785d397da73e2442e)
+Target: x86_64-pc-windows-msvc
+Thread model: posix
+InstalledDir: C:\Program Files\LLVM\bin
+Build config: +alloc:rpmalloc
+=== 1. MODULAR clang-cl /std:c11 /O2 /W4 ===
+minipq v0.1 — API Contract & Round-Trip Suite
+Result: 270/270 checks passed (0 failed)
+EXIT_MODULAR_CLANGCL=0
+=== 2. DIST clang-cl /std:c11 /O2 /W4 ===
+minipq v0.1 — API Contract & Round-Trip Suite
+Result: 270/270 checks passed (0 failed)
+EXIT_DIST_CLANGCL=0
+=== 3. KAT 3,463 VECTORS (DIST clang-cl /O2) ===
+In file included from campaign_kat.c:17:
+.\kat_reader.h(49,20): warning: unused function 'kat_err_msg' [-Wunused-function]
+   49 | static const char *kat_err_msg(const kat_file_t *f) {
+      |                    ^~~~~~~~~~~
+.\kat_reader.h(84,13): warning: unused function 'kat_mock_set' [-Wunused-function]
+   84 | static void kat_mock_set(const char *data, size_t len) {
+      |             ^~~~~~~~~~~~
+.\kat_reader.h(90,13): warning: unused function 'kat_mock_clear' [-Wunused-function]
+   90 | static void kat_mock_clear(void) {
+      |             ^~~~~~~~~~~~~~
+.\kat_reader.h(267,12): warning: unused function 'kat_parse_size' [-Wunused-function]
+  267 | static int kat_parse_size(const kat_case_t *c, const char *key, size_t max_val, size_t *out) {
+      |            ^~~~~~~~~~~~~~
+.\kat_reader.h(275,13): warning: unused function 'kat_int' [-Wunused-function]
+  275 | static long kat_int(const kat_case_t *c, const char *key, long def) {
+      |             ^~~~~~~
+.\kat_reader.h(288,21): warning: unused function 'kat_parse_result' [-Wunused-function]
+  288 | static kat_result_t kat_parse_result(const kat_case_t *c, int allow_acceptable) {
+      |                     ^~~~~~~~~~~~~~~~
+.\kat_reader.h(327,19): warning: unused function 'kat_split' [-Wunused-function]
+  327 | static kat_list_t kat_split(const char *s, char sep) {
+      |                   ^~~~~~~~~
+.\kat_reader.h(350,13): warning: unused function 'kat_list_free' [-Wunused-function]
+  350 | static void kat_list_free(kat_list_t *l) { free(l->buf); free(l->p); l->buf = NULL; l->p = NULL; l->n = 0; }
+      |             ^~~~~~~~~~~~~
+.\kat_reader.h(353,17): warning: unused function 'kat_hexstr' [-Wunused-function]
+  353 | static uint8_t *kat_hexstr(const char *s, size_t *len) {
+      |                 ^~~~~~~~~~
+9 warnings generated.
+===============================================================================
+minipq v0.1 — Full NIST ACVP + C2SP Wycheproof Vector Campaign
+===============================================================================
+  [PASS] acvp-sha3-256                       137/137  vectors
+  [PASS] acvp-sha3-512                        74/74   vectors
+  [PASS] acvp-shake128                       236/236  vectors
+  [PASS] acvp-shake256                       210/210  vectors
+  [PASS] acvp-mlkem512-keygen                 25/25   vectors
+  [PASS] acvp-mlkem768-keygen                 25/25   vectors
+  [PASS] acvp-mlkem1024-keygen                25/25   vectors
+  [PASS] acvp-mlkem512-encapdecap             35/35   vectors
+  [PASS] acvp-mlkem768-encapdecap             35/35   vectors
+  [PASS] acvp-mlkem1024-encapdecap            35/35   vectors
+  [PASS] acvp-mlkem512-keycheck               20/20   vectors
+  [PASS] acvp-mlkem768-keycheck               20/20   vectors
+  [PASS] acvp-mlkem1024-keycheck              20/20   vectors
+  [PASS] wycheproof-mlkem512-keygen          100/100  vectors
+  [PASS] wycheproof-mlkem768-keygen          100/100  vectors
+  [PASS] wycheproof-mlkem1024-keygen         100/100  vectors
+  [PASS] wycheproof-mlkem512-encaps          261/261  vectors
+  [PASS] wycheproof-mlkem768-encaps          265/265  vectors
+  [PASS] wycheproof-mlkem1024-encaps         269/269  vectors
+  [PASS] wycheproof-mlkem512-decaps            9/9    vectors
+  [PASS] wycheproof-mlkem768-decaps            9/9    vectors
+  [PASS] wycheproof-mlkem1024-decaps           9/9    vectors
+  [PASS] wycheproof-mlkem512                 200/200  vectors
+  [PASS] wycheproof-mlkem768                 201/201  vectors
+  [PASS] wycheproof-mlkem1024                202/202  vectors
+  [PASS] acvp-mldsa44-keygen                  25/25   vectors
+  [PASS] acvp-mldsa65-keygen                  25/25   vectors
+  [PASS] acvp-mldsa87-keygen                  25/25   vectors
+  [PASS] acvp-mldsa44-siggen                  30/30   vectors
+  [PASS] acvp-mldsa65-siggen                  30/30   vectors
+  [PASS] acvp-mldsa87-siggen                  30/30   vectors
+  [PASS] acvp-mldsa44-sigver                  15/15   vectors
+  [PASS] acvp-mldsa65-sigver                  15/15   vectors
+  [PASS] acvp-mldsa87-sigver                  15/15   vectors
+  [PASS] wycheproof-mldsa44-verify           180/180  vectors
+  [PASS] wycheproof-mldsa65-verify           210/210  vectors
+  [PASS] wycheproof-mldsa87-verify           241/241  vectors
+-------------------------------------------------------------------------------
+VECTORS=3463  OPS=4006  ASSERTS=3463  PASS=3463  FAIL=0  SKIP=0  ERROR=0  TIME=0.42s
+===============================================================================
+EXIT_KAT_CLANGCL=0
+=== 4. BCRYPTGENRANDOM (DIST clang-cl /O2) ===
+===============================================================================
+minipq v0.1 — Native Windows BCryptGenRandom Verification
+===============================================================================
+  [PASS] ML-KEM-512  BCryptGenRandom (50 rounds: keypair + encaps + decaps + implicit-reject)
+  [PASS] ML-KEM-768  BCryptGenRandom (50 rounds: keypair + encaps + decaps + implicit-reject)
+  [PASS] ML-KEM-1024 BCryptGenRandom (50 rounds: keypair + encaps + decaps + implicit-reject)
+  [PASS] ML-DSA-44   BCryptGenRandom (20 rounds: keypair + hedged-sign + verify + tamper-reject)
+  [PASS] ML-DSA-65   BCryptGenRandom (20 rounds: keypair + hedged-sign + verify + tamper-reject)
+  [PASS] ML-DSA-87   BCryptGenRandom (20 rounds: keypair + hedged-sign + verify + tamper-reject)
+-------------------------------------------------------------------------------
+WIN_BCRYPT_PASS  OPS=840  FAIL=0
+===============================================================================
+EXIT_BCRYPT_CLANGCL=0
+=== 5. STRESS + MUTATION FUZZ (DIST clang-cl /O2: 1000 KEM, 150 DSA, 50000 FUZZ) ===
+===============================================================================
+minipq v0.1 — Randomized Stress & Mutation Fuzzing Campaign
+===============================================================================
+  [PASS] ML-KEM-512   randomized stress: 1000 iters (6000 crypto ops)
+  [PASS] ML-KEM-768   randomized stress: 1000 iters (6000 crypto ops)
+  [PASS] ML-KEM-1024  randomized stress: 1000 iters (6000 crypto ops)
+  [PASS] ML-DSA-44    randomized stress: 150 iters (600 crypto ops)
+  [PASS] ML-DSA-65    randomized stress: 150 iters (600 crypto ops)
+  [PASS] ML-DSA-87    randomized stress: 150 iters (600 crypto ops)
+  [PASS] Fuzzing (encaps/decaps/verify malformed inputs): 50000 iters (0 crashes/UB)
+-------------------------------------------------------------------------------
+RAND_ITERS=3450  FUZZ_ITERS=50000  OPS=69800  ASSERTS=75800  FAIL=0  TIME=2.22s
+===============================================================================
+EXIT_STRESS_CLANGCL=0
+=== 6. DUMPBIN clang-cl dist_clangcl_x64.obj ===
+=== CLANG-CL AND DISASM DONE ===

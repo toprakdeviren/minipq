@@ -1,0 +1,58 @@
+run_msvc_x86_p2.bat                             0%    0     0.0KB/s   --:-- ETArun_msvc_x86_p2.bat                           100%  753   100.6KB/s   00:00    
+**********************************************************************
+** Visual Studio 2026 Developer Command Prompt v18.7.1
+** Copyright (c) 2026 Microsoft Corporation
+**********************************************************************
+[vcvarsall.bat] Environment initialized for: 'x86'
+=== 3. KAT 3,463 VECTORS (DIST x86 /O2) ===
+campaign_kat.c
+===============================================================================
+minipq v0.1 — Full NIST ACVP + C2SP Wycheproof Vector Campaign
+===============================================================================
+  [PASS] acvp-sha3-256                       137/137  vectors
+  [PASS] acvp-sha3-512                        74/74   vectors
+  [PASS] acvp-shake128                       236/236  vectors
+  [PASS] acvp-shake256                       210/210  vectors
+  [PASS] acvp-mlkem512-keygen                 25/25   vectors
+  [PASS] acvp-mlkem768-keygen                 25/25   vectors
+  [PASS] acvp-mlkem1024-keygen                25/25   vectors
+  [PASS] acvp-mlkem512-encapdecap             35/35   vectors
+  [PASS] acvp-mlkem768-encapdecap             35/35   vectors
+  [PASS] acvp-mlkem1024-encapdecap            35/35   vectors
+  [PASS] acvp-mlkem512-keycheck               20/20   vectors
+  [PASS] acvp-mlkem768-keycheck               20/20   vectors
+  [PASS] acvp-mlkem1024-keycheck              20/20   vectors
+  [PASS] wycheproof-mlkem512-keygen          100/100  vectors
+  [PASS] wycheproof-mlkem768-keygen          100/100  vectors
+  [PASS] wycheproof-mlkem1024-keygen         100/100  vectors
+  [PASS] wycheproof-mlkem512-encaps          261/261  vectors
+  [PASS] wycheproof-mlkem768-encaps          265/265  vectors
+  [PASS] wycheproof-mlkem1024-encaps         269/269  vectors
+  [PASS] wycheproof-mlkem512-decaps            9/9    vectors
+  [PASS] wycheproof-mlkem768-decaps            9/9    vectors
+  [PASS] wycheproof-mlkem1024-decaps           9/9    vectors
+  [PASS] wycheproof-mlkem512                 200/200  vectors
+  [PASS] wycheproof-mlkem768                 201/201  vectors
+  [PASS] wycheproof-mlkem1024                202/202  vectors
+  [PASS] acvp-mldsa44-keygen                  25/25   vectors
+  [PASS] acvp-mldsa65-keygen                  25/25   vectors
+  [PASS] acvp-mldsa87-keygen                  25/25   vectors
+  [PASS] acvp-mldsa44-siggen                  30/30   vectors
+  [PASS] acvp-mldsa65-siggen                  30/30   vectors
+  [PASS] acvp-mldsa87-siggen                  30/30   vectors
+  [PASS] acvp-mldsa44-sigver                  15/15   vectors
+  [PASS] acvp-mldsa65-sigver                  15/15   vectors
+  [PASS] acvp-mldsa87-sigver                  15/15   vectors
+  [PASS] wycheproof-mldsa44-verify           180/180  vectors
+  [PASS] wycheproof-mldsa65-verify           210/210  vectors
+  [PASS] wycheproof-mldsa87-verify           241/241  vectors
+-------------------------------------------------------------------------------
+VECTORS=3463  OPS=4006  ASSERTS=3463  PASS=3463  FAIL=0  SKIP=0  ERROR=0  TIME=1.95s
+===============================================================================
+=== 4. BCRYPTGENRANDOM (DIST x86 /O2) ===
+campaign_win_bcrypt.c
+minipq.c
+minipq\dist\minipq.c(621): warning C4310: t�r d�n�t�rme sabit de�eri kesiyor
+Kod �retiliyor...
+'C:\Users\ugurt\AppData\Local\Temp\minipq-win-campaign\bcrypt_x86.exe' was blocked by your organization's Device Guard policy.
+Contact your support person for more info.

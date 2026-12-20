@@ -1,0 +1,155 @@
+run_msvc_x64.bat                                0%    0     0.0KB/s   --:-- ETArun_msvc_x64.bat                              100% 2890   343.4KB/s   00:00    
+**********************************************************************
+** Visual Studio 2026 Developer Command Prompt v18.7.1
+** Copyright (c) 2026 Microsoft Corporation
+**********************************************************************
+[vcvarsall.bat] Environment initialized for: 'x64'
+=== MSVC x64 VERSION ===
+Microsoft (R) C/C++ Optimizing Compiler Version 19.51.36248 for x64
+Telif Hakk� (C) Microsoft Corporation. T�m haklar� sakl�d�r.
+
+kullan�m: cl [ se�enek... ] dosyaad�... [ /link ba�lant�se�ene�i... ]
+=== DIST SHA256 ===
+6395b6f7b31050057bac666b883687b6e76698efcd5e5e4e4be3061701fe60d9
+64d20967e4bbd64b956d2720faace4317f2f519e390a48d86041080cac2a454e
+=== 1. MODULAR /std:c11 /O2 /W4 ===
+test_minipq.c
+api.c
+util.c
+sha3.c
+mlkem512.c
+C:\Users\ugurt\AppData\Local\Temp\minipq-win-campaign\minipq\src\mlkem\mlkem_core.h(68): warning C4310: t�r d�n�t�rme sabit de�eri kesiyor
+mlkem768.c
+C:\Users\ugurt\AppData\Local\Temp\minipq-win-campaign\minipq\src\mlkem\mlkem_core.h(68): warning C4310: t�r d�n�t�rme sabit de�eri kesiyor
+mlkem1024.c
+C:\Users\ugurt\AppData\Local\Temp\minipq-win-campaign\minipq\src\mlkem\mlkem_core.h(68): warning C4310: t�r d�n�t�rme sabit de�eri kesiyor
+mldsa44.c
+mldsa65.c
+mldsa87.c
+Kod �retiliyor...
+minipq v0.1 — API Contract & Round-Trip Suite
+Result: 270/270 checks passed (0 failed)
+=== 2. DIST /std:c11 /O2 /W4 ===
+test_minipq.c
+minipq.c
+minipq\dist\minipq.c(621): warning C4310: t�r d�n�t�rme sabit de�eri kesiyor
+Kod �retiliyor...
+minipq v0.1 — API Contract & Round-Trip Suite
+Result: 270/270 checks passed (0 failed)
+=== 3. DIST /std:c11 /Od /W4 ===
+test_minipq.c
+minipq.c
+minipq\dist\minipq.c(621): warning C4310: t�r d�n�t�rme sabit de�eri kesiyor
+Kod �retiliyor...
+minipq v0.1 — API Contract & Round-Trip Suite
+Result: 270/270 checks passed (0 failed)
+=== 4. KAT 3,463 VECTORS (DIST /O2) ===
+campaign_kat.c
+===============================================================================
+minipq v0.1 — Full NIST ACVP + C2SP Wycheproof Vector Campaign
+===============================================================================
+  [PASS] acvp-sha3-256                       137/137  vectors
+  [PASS] acvp-sha3-512                        74/74   vectors
+  [PASS] acvp-shake128                       236/236  vectors
+  [PASS] acvp-shake256                       210/210  vectors
+  [PASS] acvp-mlkem512-keygen                 25/25   vectors
+  [PASS] acvp-mlkem768-keygen                 25/25   vectors
+  [PASS] acvp-mlkem1024-keygen                25/25   vectors
+  [PASS] acvp-mlkem512-encapdecap             35/35   vectors
+  [PASS] acvp-mlkem768-encapdecap             35/35   vectors
+  [PASS] acvp-mlkem1024-encapdecap            35/35   vectors
+  [PASS] acvp-mlkem512-keycheck               20/20   vectors
+  [PASS] acvp-mlkem768-keycheck               20/20   vectors
+  [PASS] acvp-mlkem1024-keycheck              20/20   vectors
+  [PASS] wycheproof-mlkem512-keygen          100/100  vectors
+  [PASS] wycheproof-mlkem768-keygen          100/100  vectors
+  [PASS] wycheproof-mlkem1024-keygen         100/100  vectors
+  [PASS] wycheproof-mlkem512-encaps          261/261  vectors
+  [PASS] wycheproof-mlkem768-encaps          265/265  vectors
+  [PASS] wycheproof-mlkem1024-encaps         269/269  vectors
+  [PASS] wycheproof-mlkem512-decaps            9/9    vectors
+  [PASS] wycheproof-mlkem768-decaps            9/9    vectors
+  [PASS] wycheproof-mlkem1024-decaps           9/9    vectors
+  [PASS] wycheproof-mlkem512                 200/200  vectors
+  [PASS] wycheproof-mlkem768                 201/201  vectors
+  [PASS] wycheproof-mlkem1024                202/202  vectors
+  [PASS] acvp-mldsa44-keygen                  25/25   vectors
+  [PASS] acvp-mldsa65-keygen                  25/25   vectors
+  [PASS] acvp-mldsa87-keygen                  25/25   vectors
+  [PASS] acvp-mldsa44-siggen                  30/30   vectors
+  [PASS] acvp-mldsa65-siggen                  30/30   vectors
+  [PASS] acvp-mldsa87-siggen                  30/30   vectors
+  [PASS] acvp-mldsa44-sigver                  15/15   vectors
+  [PASS] acvp-mldsa65-sigver                  15/15   vectors
+  [PASS] acvp-mldsa87-sigver                  15/15   vectors
+  [PASS] wycheproof-mldsa44-verify           180/180  vectors
+  [PASS] wycheproof-mldsa65-verify           210/210  vectors
+  [PASS] wycheproof-mldsa87-verify           241/241  vectors
+-------------------------------------------------------------------------------
+VECTORS=3463  OPS=4006  ASSERTS=3463  PASS=3463  FAIL=0  SKIP=0  ERROR=0  TIME=0.60s
+===============================================================================
+=== 5. KAT 3,463 VECTORS (DIST /Od) ===
+campaign_kat.c
+===============================================================================
+minipq v0.1 — Full NIST ACVP + C2SP Wycheproof Vector Campaign
+===============================================================================
+  [PASS] acvp-sha3-256                       137/137  vectors
+  [PASS] acvp-sha3-512                        74/74   vectors
+  [PASS] acvp-shake128                       236/236  vectors
+  [PASS] acvp-shake256                       210/210  vectors
+  [PASS] acvp-mlkem512-keygen                 25/25   vectors
+  [PASS] acvp-mlkem768-keygen                 25/25   vectors
+  [PASS] acvp-mlkem1024-keygen                25/25   vectors
+  [PASS] acvp-mlkem512-encapdecap             35/35   vectors
+  [PASS] acvp-mlkem768-encapdecap             35/35   vectors
+  [PASS] acvp-mlkem1024-encapdecap            35/35   vectors
+  [PASS] acvp-mlkem512-keycheck               20/20   vectors
+  [PASS] acvp-mlkem768-keycheck               20/20   vectors
+  [PASS] acvp-mlkem1024-keycheck              20/20   vectors
+  [PASS] wycheproof-mlkem512-keygen          100/100  vectors
+  [PASS] wycheproof-mlkem768-keygen          100/100  vectors
+  [PASS] wycheproof-mlkem1024-keygen         100/100  vectors
+  [PASS] wycheproof-mlkem512-encaps          261/261  vectors
+  [PASS] wycheproof-mlkem768-encaps          265/265  vectors
+  [PASS] wycheproof-mlkem1024-encaps         269/269  vectors
+  [PASS] wycheproof-mlkem512-decaps            9/9    vectors
+  [PASS] wycheproof-mlkem768-decaps            9/9    vectors
+  [PASS] wycheproof-mlkem1024-decaps           9/9    vectors
+  [PASS] wycheproof-mlkem512                 200/200  vectors
+  [PASS] wycheproof-mlkem768                 201/201  vectors
+  [PASS] wycheproof-mlkem1024                202/202  vectors
+  [PASS] acvp-mldsa44-keygen                  25/25   vectors
+  [PASS] acvp-mldsa65-keygen                  25/25   vectors
+  [PASS] acvp-mldsa87-keygen                  25/25   vectors
+  [PASS] acvp-mldsa44-siggen                  30/30   vectors
+  [PASS] acvp-mldsa65-siggen                  30/30   vectors
+  [PASS] acvp-mldsa87-siggen                  30/30   vectors
+  [PASS] acvp-mldsa44-sigver                  15/15   vectors
+  [PASS] acvp-mldsa65-sigver                  15/15   vectors
+  [PASS] acvp-mldsa87-sigver                  15/15   vectors
+  [PASS] wycheproof-mldsa44-verify           180/180  vectors
+  [PASS] wycheproof-mldsa65-verify           210/210  vectors
+  [PASS] wycheproof-mldsa87-verify           241/241  vectors
+-------------------------------------------------------------------------------
+VECTORS=3463  OPS=4006  ASSERTS=3463  PASS=3463  FAIL=0  SKIP=0  ERROR=0  TIME=4.77s
+===============================================================================
+=== 6. BCRYPTGENRANDOM (DIST /O2) ===
+campaign_win_bcrypt.c
+campaign_win_bcrypt.c(39): error C2065: 'MINIPQ_MLKEM_SS_BYTES': bildirimi yap�lmam� tan�mlay�c�
+campaign_win_bcrypt.c(39): error C2057: sabit ifade bekleniyor
+campaign_win_bcrypt.c(39): error C2466: sabit boyutu 0 olan bir dizi ayr�lamaz
+campaign_win_bcrypt.c(39): error C2133: 'ss1': bilinmeyen boyut
+campaign_win_bcrypt.c(40): error C2065: 'MINIPQ_MLKEM_SS_BYTES': bildirimi yap�lmam� tan�mlay�c�
+campaign_win_bcrypt.c(40): error C2057: sabit ifade bekleniyor
+campaign_win_bcrypt.c(40): error C2466: sabit boyutu 0 olan bir dizi ayr�lamaz
+campaign_win_bcrypt.c(40): error C2133: 'ss2': bilinmeyen boyut
+campaign_win_bcrypt.c(41): error C2065: 'MINIPQ_MLKEM_SS_BYTES': bildirimi yap�lmam� tan�mlay�c�
+campaign_win_bcrypt.c(41): error C2057: sabit ifade bekleniyor
+campaign_win_bcrypt.c(41): error C2466: sabit boyutu 0 olan bir dizi ayr�lamaz
+campaign_win_bcrypt.c(41): error C2133: 'ss_bad': bilinmeyen boyut
+campaign_win_bcrypt.c(73): warning C4034: sizeof 0 d�nd�rd�
+campaign_win_bcrypt.c(74): warning C4034: sizeof 0 d�nd�rd�
+campaign_win_bcrypt.c(75): warning C4034: sizeof 0 d�nd�rd�
+minipq.c
+minipq\dist\minipq.c(621): warning C4310: t�r d�n�t�rme sabit de�eri kesiyor
+Kod �retiliyor...

@@ -1,0 +1,71 @@
+name: CI
+
+on:
+  workflow_dispatch:
+
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            cc: gcc
+          - os: ubuntu-latest
+            cc: clang
+          - os: macos-latest
+            cc: clang
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compiler version
+        run: ${{ matrix.cc }} --version
+
+      - name: Verify deterministic dist/ amalgamation is up to date
+        run: |
+          set -euo pipefail
+          shasum -a 256 dist/minipq.h dist/minipq.c > /tmp/before.sha
+          make dist
+          shasum -a 256 dist/minipq.h dist/minipq.c > /tmp/after.sha
+          diff -u /tmp/before.sha /tmp/after.sha
+
+      - name: Run modular and dist tests
+        run: make test CC=${{ matrix.cc }}
+
+      - name: Build and run examples
+        run: make examples CC=${{ matrix.cc }}
+
+      - name: Run ASan + UBSan suite (modular + dist)
+        run: make sanitizers CC=${{ matrix.cc }}
+
+      - name: Fail-closed verification of exact 13 exported public symbols
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build
+          ${{ matrix.cc }} -std=c11 -O2 -Wall -Wextra -Werror -Idist -c dist/minipq.c -o build/dist_minipq.o
+          cat <<'EOF' > /tmp/expected_syms.txt
+          minipq_dsa_keypair
+          minipq_dsa_keypair_derand
+          minipq_dsa_sign
+          minipq_dsa_sign_derand
+          minipq_dsa_sign_deterministic
+          minipq_dsa_verify
+          minipq_get_sizes
+          minipq_kem_decaps
+          minipq_kem_encaps
+          minipq_kem_encaps_derand
+          minipq_kem_keypair
+          minipq_kem_keypair_derand
+          minipq_zeroize
+          EOF
+          if [ "$(uname -s)" = "Darwin" ]; then
+            nm -gU build/dist_minipq.o | awk '{sub(/^_/, "", $3); print $3}' | sort > /tmp/actual_syms.txt
+          else
+            nm -g --defined-only build/dist_minipq.o | awk '$2 ~ /^[A-Z]$/ {print $3}' | sort > /tmp/actual_syms.txt
+          fi
+          diff -u /tmp/expected_syms.txt /tmp/actual_syms.txt
+          echo "OK: exact 13 public minipq_* symbols verified"
